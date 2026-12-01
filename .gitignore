@@ -1,0 +1,10 @@
+# Node.js dependencies
+node_modules/
+
+# Backup files
+*.backup
+*.backup2
+*.bak
+
+# Debug logs
+npm-debug.log*

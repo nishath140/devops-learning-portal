@@ -1,0 +1,28 @@
+{
+  "name": "devops-learning-portal",
+  "version": "1.0.0",
+  "description": "A responsive web application created to support practical\r learning of DevOps technologies.",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run lint:html && npm run lint:css",
+    "lint:html": "html-validate index.html",
+    "lint:css": "stylelint css/**/*.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nishath140/devops-learning-portal.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nishath140/devops-learning-portal/issues"
+  },
+  "homepage": "https://github.com/nishath140/devops-learning-portal#readme",
+  "devDependencies": {
+    "html-validate": "^11.24.0",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard": "^41.1.0"
+  }
+}
