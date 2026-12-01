@@ -6,7 +6,8 @@
   "scripts": {
     "test": "npm run lint:html && npm run lint:css",
     "lint:html": "html-validate index.html",
-    "lint:css": "stylelint css/**/*.css"
+    "lint:css": "stylelint css/**/*.css",
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
