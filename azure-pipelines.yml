@@ -83,10 +83,47 @@ steps:
       echo "JavaScript syntax validation successful."
     displayName: 'Validate JavaScript'
 
-  # Step 7: Publish application artifact
+  # Step 8: Prepare application deployment package
+  - task: CopyFiles@2
+    displayName: 'Prepare deployment files'
+    inputs:
+      SourceFolder: '$(Build.SourcesDirectory)'
+      Contents: |
+        index.html
+        server.js
+        package.json
+        package-lock.json
+        css/**
+        js/**
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/app'
+
+  # Step 9: Create ZIP deployment package
+  - task: ArchiveFiles@2
+    displayName: 'Create deployment ZIP'
+    inputs:
+      rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/app'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/app.zip'
+      replaceExistingArchive: true
+
+  # Step 10: Publish deployment artifact
   - task: PublishPipelineArtifact@1
     inputs:
-      targetPath: '$(Build.SourcesDirectory)'
+      targetPath: '$(Build.ArtifactStagingDirectory)/app.zip'
       artifact: '$(projectName)'
       publishLocation: 'pipeline'
-    displayName: 'Publish application artifact'
+    displayName: 'Publish deployment artifact'
+
+  # Step 11: Deploy to Azure App Service
+  - task: AzureWebApp@1
+    displayName: 'Deploy to Azure App Service'
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    inputs:
+      azureSubscription: 'sc-devops-portal-azure'
+      appType: 'webAppLinux'
+      appName: 'devops-portal-web-1234-gshkbvcucwb6cvh3'
+      package: '$(Build.ArtifactStagingDirectory)/app.zip'
+      runtimeStack: 'NODE|24-lts'
+      startUpCommand: 'npm start'
+      
