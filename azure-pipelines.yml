@@ -1,0 +1,85 @@
+
+# ==========================================
+# DevOps Learning Portal - CI Pipeline
+# ==========================================
+
+trigger:
+  branches:
+    include:
+      - main
+
+# Pull request validation
+pr:
+  branches:
+    include:
+      - main
+
+# Microsoft-hosted build agent
+pool:
+  vmImage: ubuntu-latest
+
+# Pipeline variables
+variables:
+  projectName: 'devops-learning-portal'
+
+steps:
+
+  # Step 1: Checkout GitHub source code
+  - checkout: self
+    displayName: 'Checkout source code'
+
+  # Step 2: Verify project structure
+  - bash: |
+      set -e
+
+      echo "Checking project structure..."
+
+      test -f index.html
+      test -f css/style.css
+      test -f js/app.js
+      test -f README.md
+
+      echo "All required project files exist."
+    displayName: 'Validate project structure'
+
+  # Step 3: Validate JavaScript syntax
+  - bash: |
+      set -e
+
+      echo "Checking JavaScript syntax..."
+
+      node --check js/app.js
+
+      echo "JavaScript syntax validation successful."
+    displayName: 'Validate JavaScript'
+
+  # Step 4: Check HTML file
+  - bash: |
+      set -e
+
+      echo "Checking HTML content..."
+
+      grep -q '<html' index.html
+      grep -q '</html>' index.html
+
+      echo "HTML validation successful."
+    displayName: 'Validate HTML'
+
+  # Step 5: Check CSS file
+  - bash: |
+      set -e
+
+      echo "Checking CSS content..."
+
+      test -s css/style.css
+
+      echo "CSS validation successful."
+    displayName: 'Validate CSS'
+
+  # Step 6: Publish application artifact
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: '$(Build.SourcesDirectory)'
+      artifact: '$(projectName)'
+      publishLocation: 'pipeline'
+    displayName: 'Publish application artifact'
