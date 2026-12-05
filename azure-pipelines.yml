@@ -31,7 +31,7 @@ steps:
   # Step 2: Install Node.js
   - task: UseNode@1
     inputs:
-      versionSpec: '24.x'
+      version: '24.x'
     displayName: 'Install Node.js 24'
 
   # Step 3: Verify project structure
