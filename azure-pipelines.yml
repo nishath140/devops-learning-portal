@@ -29,7 +29,7 @@ steps:
     displayName: 'Checkout source code'
 
   # Step 2: Install Node.js
-  - task: NodeTool@0
+  - task: UseNode@1
     inputs:
       versionSpec: '24.x'
     displayName: 'Install Node.js 24'
