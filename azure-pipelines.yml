@@ -118,12 +118,11 @@ steps:
   # Step 11: Deploy to Azure App Service
   - task: AzureWebApp@1
     displayName: 'Deploy to Azure App Service'
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
     inputs:
-      azureSubscription: 'sc-devops-portal-azure'
+      azureSubscription: 'sc-devops-portal-wif'
       appType: 'webAppLinux'
-      appName: 'devops-portal-web-1234-gshkbvcucwb6cvh3'
+      appName: 'devops-portal-web-1234'
       package: '$(Build.ArtifactStagingDirectory)/app.zip'
       runtimeStack: 'NODE|24-lts'
       startUpCommand: 'npm start'
-      
