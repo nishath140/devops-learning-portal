@@ -56,6 +56,11 @@ steps:
 
       echo "Installing npm dependencies..."
 
+      echo "Checking Node.js and npm versions..."
+      node --version
+      npm --version
+      which node
+      which npm
       npm ci
 
       echo "Dependencies installed successfully."
